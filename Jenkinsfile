@@ -10,9 +10,9 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh '''
-                    python3 -m venv venv
-                    . venv/bin/activate
+                bat '''
+                    python -m venv venv
+                    call venv\\Scripts\\activate
                     pip install --upgrade pip
                     pip install -r requirements.txt
                 '''
@@ -21,8 +21,8 @@ pipeline {
 
         stage('Run Tests') {
             steps {
-                sh '''
-                    . venv/bin/activate
+                bat '''
+                    call venv\\Scripts\\activate
                     pytest test_app.py
                 '''
             }
@@ -30,9 +30,9 @@ pipeline {
 
         stage('Run App') {
             steps {
-                sh '''
-                    . venv/bin/activate
-                    python3 app.py
+                bat '''
+                    call venv\\Scripts\\activate
+                    python app.py
                 '''
             }
         }
